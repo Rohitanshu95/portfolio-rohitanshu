@@ -46,9 +46,13 @@ export default function Experience({ experiences = [] }) {
 
   return (
     <section className="scroll-track-experience" id="experience" ref={trackRef}>
-      <div className="experience-deck-screen page-screen">
+      <div className="experience-deck-screen deck-card-experience page-screen">
         <div className="container">
+          <div className="bento-card-glow-blue" aria-hidden="true" />
+          <div className="bento-card-glow-red" aria-hidden="true" />
+
           <SectionHeader
+            num="04"
             eyebrow="Work History"
             title="Professional Experience"
             description="A chronological journey of enterprise GenAI deployments, agentic systems, and client delivery."

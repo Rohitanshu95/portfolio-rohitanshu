@@ -48,7 +48,11 @@ export default function Projects({ projects = [] }) {
     <section className="scroll-track-projects" id="projects" ref={trackRef}>
       <div className="deck-card-projects page-screen">
         <div className="container">
+          <div className="bento-card-glow-blue" aria-hidden="true" />
+          <div className="bento-card-glow-red" aria-hidden="true" />
+
           <SectionHeader
+            num="05"
             eyebrow="Featured Work"
             title="Production & Autonomous AI Systems"
             description="Selected engineering builds spanning context-rich agent loops, document evaluation engines, and edge-optimized local intelligence."

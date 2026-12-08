@@ -8,7 +8,11 @@ export default function Achievements({ achievements = [] }) {
   return (
     <section className="deck-card-achievements page-screen" id="achievements">
       <div className="container">
+        <div className="bento-card-glow-blue" aria-hidden="true" />
+        <div className="bento-card-glow-red" aria-hidden="true" />
+
         <SectionHeader
+          num="06"
           eyebrow="Honors & Recognition"
           title="Hackathons & Credentials"
           description="Demonstrated rapid prototyping under competitive pressure and validated engineering foundations."

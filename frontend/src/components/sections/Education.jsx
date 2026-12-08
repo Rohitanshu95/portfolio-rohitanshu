@@ -60,7 +60,11 @@ export default function Education({ profile }) {
     <section className="scroll-track-education" id="education" ref={trackRef}>
       <div className="deck-card-education page-screen">
         <div className="container edu-container">
+          <div className="bento-card-glow-blue" aria-hidden="true" />
+          <div className="bento-card-glow-red" aria-hidden="true" />
+
           <SectionHeader
+            num="07"
             eyebrow="Academic Background"
             title="Formal Education"
             description="Academic foundation spanning Computer Science & Engineering, Intermediate Science, and Matriculation."
