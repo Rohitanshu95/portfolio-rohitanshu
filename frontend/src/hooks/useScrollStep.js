@@ -36,11 +36,14 @@ export function useScrollStep(trackRef, totalSteps) {
               setCurrentStep(totalSteps - 1);
             } else {
               const progress = scrolled / totalScroll;
-              // Map continuous scroll progress evenly to step indices
+              // Map continuous scroll progress evenly to step indices with hysteresis
               const rawIndex = progress * (totalSteps - 1);
-              const index = Math.round(rawIndex);
-              const clamped = Math.min(totalSteps - 1, Math.max(0, index));
-              setCurrentStep(clamped);
+              setCurrentStep((prev) => {
+                const diff = rawIndex - prev;
+                if (Math.abs(diff) < 0.62) return prev;
+                const index = Math.round(rawIndex);
+                return Math.min(totalSteps - 1, Math.max(0, index));
+              });
             }
           }
           ticking = false;

@@ -2091,8 +2091,14 @@
 /* Page 4: Experience Section - Scroll-Driven Multi-Step Track */
 .scroll-track-experience {
   position: relative;
-  height: 320vh;
+  height: auto !important;
   width: 100%;
+}
+
+.experience-deck-screen {
+  position: relative !important;
+  height: auto !important;
+  min-height: auto !important;
 }
 
 .experience-deck-screen {
@@ -2142,7 +2148,7 @@
 .exp-horizontal-track {
   display: flex;
   gap: 1.5rem;
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
   width: 100%;
 }
 
@@ -2292,8 +2298,14 @@
 /* Page 5: Projects / Production & Autonomous AI Systems - Scroll-Driven Track */
 .scroll-track-projects {
   position: relative;
-  height: 380vh;
+  height: auto !important;
   width: 100%;
+}
+
+.deck-card-projects {
+  position: relative !important;
+  height: auto !important;
+  min-height: auto !important;
 }
 
 .deck-card-projects {
@@ -2344,7 +2356,7 @@
 .proj-horizontal-track {
   display: flex;
   gap: 1.5rem;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
   width: 100%;
   will-change: transform;
 }

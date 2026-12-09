@@ -1,29 +1,44 @@
-import React, { useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import SectionHeader from '../common/SectionHeader';
-import { useScrollStep } from '../../hooks/useScrollStep';
 
 export default function Experience({ experiences = [] }) {
-  const trackRef = useRef(null);
   const total = experiences.length || 1;
-  const [currentIndex, jumpToStep] = useScrollStep(trackRef, total);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isManualLock, setIsManualLock] = useState(false);
 
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
+  const isPaused = isHovered || isManualLock;
+
+  // Slow automatic slide when not paused; stops completely when user inspects or scrolls
+  useEffect(() => {
+    if (isPaused || total <= 1) return;
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev - 1 + total) % total);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [isPaused, total]);
+
+  const jumpToStep = (idx) => {
+    setIsManualLock(true);
+    setCurrentIndex(Math.max(0, Math.min(total - 1, idx)));
+  };
+
   const goToNext = () => {
-    if (currentIndex < total - 1) {
-      jumpToStep(currentIndex + 1);
-    }
+    setIsManualLock(true);
+    setCurrentIndex((prev) => (prev + 1) % total);
   };
 
   const goToPrev = () => {
-    if (currentIndex > 0) {
-      jumpToStep(currentIndex - 1);
-    }
+    setIsManualLock(true);
+    setCurrentIndex((prev) => (prev - 1 + total) % total);
   };
 
   // Handle touch swipes on mobile
   const handleTouchStart = (e) => {
+    setIsManualLock(true);
     touchStartX.current = e.targetTouches[0].clientX;
     touchEndX.current = e.targetTouches[0].clientX;
   };
@@ -45,9 +60,13 @@ export default function Experience({ experiences = [] }) {
   };
 
   return (
-    <section className="scroll-track-experience" id="experience" ref={trackRef}>
+    <section className="scroll-track-experience" id="experience">
       <div className="experience-deck-screen deck-card-experience page-screen">
-        <div className="container">
+        <div
+          className="container"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
           <div className="bento-card-glow-blue" aria-hidden="true" />
           <div className="bento-card-glow-red" aria-hidden="true" />
 
@@ -78,8 +97,18 @@ export default function Experience({ experiences = [] }) {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <button
+                type="button"
+                onClick={() => setIsManualLock((prev) => !prev)}
+                className="exp-ctrl-btn"
+                style={{ width: 'auto', padding: '0 0.7rem', fontSize: '0.68rem', fontFamily: 'var(--font-mono)', gap: '0.35rem' }}
+                aria-label={isPaused ? 'Resume auto slide' : 'Pause auto slide'}
+                title={isPaused ? 'Resume auto slide' : 'Pause on this card'}
+              >
+                <span>{isPaused ? '▶' : '⏸'}</span>
+                <span>{isPaused ? 'PAUSED' : 'AUTO'}</span>
+              </button>
+              <button
                 onClick={goToPrev}
-                disabled={currentIndex === 0}
                 className="exp-ctrl-btn"
                 aria-label="Previous Experience"
                 title="Previous Role"
@@ -88,7 +117,6 @@ export default function Experience({ experiences = [] }) {
               </button>
               <button
                 onClick={goToNext}
-                disabled={currentIndex === total - 1}
                 className="exp-ctrl-btn"
                 aria-label="Next Experience"
                 title="Next Role"
